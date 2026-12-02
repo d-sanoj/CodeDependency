@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The people your code depends on — CodeDependency</title>
+<meta name="description" content="Type a GitHub repo and meet the humans behind its dependencies: who maintains each one, who published it last, and when. No token, no login, no server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>The people your code depends on</h1>
+    <p class="lede">Every dependency you install is a trust relationship with a person — usually one person. Type a GitHub repo and meet them: who maintains each dependency, who published it last, and when.</p>
+  </header>
+
+  <form id="lookup" autocomplete="off">
+    <label for="repo">GitHub repository</label>
+    <div class="row">
+      <input id="repo" name="repo" type="text" inputmode="url"
+             placeholder="owner/repo — e.g. d-sanoj/sine-portfolio"
+             aria-describedby="repo-hint" required>
+      <button type="submit" id="go">Check it</button>
+    </div>
+    <p id="repo-hint" class="hint">Public repos only. Try
+      <button type="button" class="example" data-repo="d-sanoj/sine-portfolio">d-sanoj/sine-portfolio</button> or
+      <button type="button" class="example" data-repo="fastapi/fastapi">fastapi/fastapi</button>.
+    </p>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section id="results" hidden>
+    <div id="summary" class="summary"></div>
+    <div id="deps"></div>
+  </section>
+
+  <section class="about">
+    <h2>How it works</h2>
+    <p>This page has no server, no token, no login and no signup. Everything runs in your browser: it reads the repo's dependency list from <code>raw.githubusercontent.com</code>, then asks the public registries — <code>registry.npmjs.org</code> for JavaScript packages, <code>pypi.org</code> for Python packages — who maintains each one and when it was last published. Nothing you type leaves your browser except those public registry requests, the same requests your package manager makes when you install.</p>
+    <h2>Honest limits</h2>
+    <ul>
+      <li><strong>“One maintainer” means one account with publish rights.</strong> An account can hide a team behind a shared login, and several accounts can be one person plus two people who left years ago. Treat it as a prompt to look closer, not a verdict.</li>
+      <li><strong>A quiet package may be finished, not abandoned.</strong> A tiny utility with no release in two years is often done. A parser for untrusted input with no release in two years is a different story.</li>
+      <li><strong>For Python packages, PyPI does not publish a maintainer list</strong>, so the page shows the listed author (often blank, or a company name) and the last release date. The “who” is weaker for Python — that is PyPI's data, not a guess.</li>
+      <li><strong>Counts come from public registry data only.</strong> “Last published” is the last release on the registry, not the last commit.</li>
+    </ul>
+    <p class="credit">CodeDependency — a small static page. <a href="https://github.com/d-sanoj/CodeDependency">Source on GitHub</a>.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
